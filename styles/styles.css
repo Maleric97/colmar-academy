@@ -1,349 +1,456 @@
-/* TODO */
-
-/* Reset CSS */
-/* Universal selector (*) targets every element (regardless tag, class, ID) */
-
-*,
-*::before,
-*::after {
+* {
+    font-family: Arial, Helvetica, sans-serif;
     margin: 0;
     padding: 0;
-    /* outline: 1px dashed #ccc; */
 }
 
 :root {
-    --white: #fff;
-    --main-link-color: #484848;
-    --secondary-link-color: #3434c6;
+    --dark-grey: #3c3b3d;
+    --light-grey: #8e8e8e;
+    --lighter-grey: #dfdfdf;
+    --lightest-grey: #e9e9e9;
 }
 
-html {
-    font-size: 16px;
-    /* 16px used on this page refers to 1rem */
-    box-sizing: border-box;
-}
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--bg-color);
-}
-
-a {
-    text-decoration: none;
-    color: inherit
-}
-
-.container {
-    /* grid system to split the document into two columns and six rows */
-    display: grid;
-    grid-template-columns: [full-start] 0.6fr [center-end center-start] 0.4fr [full-end];
-    grid-template-rows: repeat(6, min-content);
-}
-
-/** Start of Desktop Section **/
-/** ************************ **/
-
-/* Set up the navbar for the desktop */
+/* Navigation bar section */
 nav {
-    grid-column: full-start / full-end;
-    /* This property grid-column is managed by: .container */
     display: flex;
-    /* What is display: flex managing? It is managing itself */
     justify-content: space-between;
-    /* justify-content is used along-side display:flex */
-    height: 4rem;
-    background-color: var(--white);
+    justify-items: center;
+    align-items: center;
+    padding: 0.5rem 1rem;
 }
 
-nav ul {
+nav > ul {
     display: flex;
     list-style: none;
-}
-
-nav ul li {
-    align-content: center;
-    padding-right: 1rem;
-}
-
-nav ul li:last-child {
-    padding-right: 1.5rem;
-}
-
-nav ul li a {
-    font-size: 0.75rem;
-}
-
-nav>a {
-    display: flex;
     align-items: center;
 }
 
-/* Set up logo styles */
+nav li {
+    padding: 0.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark-grey);
+}
+
 .logo {
-    height: 2rem;
-    margin-left: 1.5rem;
-}
-
-nav a span {
+    display: flex;
+    align-items: center;
     text-transform: uppercase;
-    line-height: 2rem;
+    font-size: 1.1rem;
 }
 
-nav a span:first-of-type {
-    color: var(--main-link-color);
+.logo > p {
+    display: inline;
     font-weight: bold;
+    color: var(--dark-grey);
 }
 
-nav a span:last-of-type {
-    color: #aaa;
-    font-weight: lighter;
+.logo > span {
+    font-weight: medium;
+    color: var(--light-grey);
 }
 
+.mobile-nav {
+    display: none;
+}
 
-
-/* Set up navigation links' styles */
-/* TODO - create hover effects */
-
-/* Set up header area */
-header {
+/* Hero section */
+.hero-container {
+    background-color: var(--lighter-grey);
     display: flex;
-    align-items: center;
+    padding: 3rem 2rem;
+}
+
+.hero-container button {
+    background-color: var(--dark-grey);
+    width: 100%;
+    height: 3rem;
+    cursor: pointer;
+    color: white;
+    border: none;
+}
+
+.hero-left {
+    flex: 3;
+}
+
+.hero-left img {
+    width: 100%;
+}
+
+.hero-right {
+    flex: 2;
+    display: flex;
     justify-content: center;
-    background-color: #d8d8d8;
+    flex-direction: column;
+    margin: 0 0.5rem;
+    padding: 0 1rem;
 }
 
-.imgcontainer {
-    padding: 2rem 1.5rem;
+.hero-right > h1, h4 {
+    padding: 1rem;
+    color: var(--dark-grey);
 }
 
-header>img {
-    max-width: 100%;
-    height: auto;
+.hero-right a {
+    color: white;
+    text-decoration: none;
 }
 
-header>div {
+/* News section */
+.news-container {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    color: var(--dark-grey);
+}
+
+.news-left {
     display: flex;
     flex-direction: column;
-    height: 18rem;
-    justify-content: space-evenly;
-    padding-right: 2rem;
-}
-
-header>div>h1 {
-    font-size: xx-large;
-}
-
-header>div>h2 {
-    font-size: large;
-}
-
-header>div>a {
-    display: block;
-    background-color: var(--main-link-color);
-    color: var(--white);
-    padding: 0.5rem 0;
-    text-align: center;
-}
-
-/* hover effect for call to action link */
-/* TODO hover effect for the CTA button */
-
-/* Set up practice section */
-.practice {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-}
-
-.practice>.imgcontainer>img {
-    max-width: 100%;
-    height: auto;
-}
-
-.practice>.practice-text> {
-    padding: 0 1.5rem;
-}
-
-.practice>.practice-text>h1 {
-    font-size: xx-large;
-    padding-bottom: 1.5rem;
-}
-
-.practice>.practice-text>p {
-    font-size: small;
-    font-weight: lighter;
-}
-
-.practice>.practice-text>p>span {
-    display: block;
-    margin: 2rem 0;
-}
-
-.events {
-    display: grid;
-    grid-template-rows: repeat(3, min-content);
-    border-left: 1px solid #e7e7e7;
-}
-
-.events .events-block {
-    display: grid;
-    grid-template-columns: 0.35fr 0.65fr;
-    align-items: center;
-    border-bottom: 1px solid #e7e7e7;
     padding: 1rem;
 }
 
-.events img {
-    max-width: 100%;
-    height: auto;
+.news-left img {
+    width: 100%;
 }
 
-.events .events-text {
-    margin-left: 1rem;
+.news-left-info {
+    padding-bottom: 1rem;
+}
+
+.news-left-info h2 {
+    font-size: 1.5rem;
+}
+
+.news-left-info h2, p {
+    padding: 0.5rem;
+}
+
+.news-left-info p {
+    font-size: 0.875rem;
+}
+
+.news-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.news-right img {
+    width: 10rem;
+}
+
+.news-right h4 {
+    font-size: 1.25rem;
+}
+
+.news-right button {
+    background: none;
+    border: 0;
+}
+
+.news-right a {
+    text-decoration: none;
+}
+
+.orientation, .campus, .guest {
+    display: flex;
+    border: 1px solid var(--lighter-grey);
+    padding: 1rem;
+}
+
+.orientation-info, .campus-info, .guest-info {
+    padding: 0 1.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.orientation-info > *, .campus-info > *, .guest-info > * {
+    padding: 0.3rem 0;
+}
+
+.guest {
+    background-color: var(--lighter-grey);
+    margin: 0 0 1rem 0;
+}
+
+/* Hide mobile images */
+.orientation-left-mobile, .campus-left-mobile, .guest-left-mobile {
+    display: none;
+}
+
+/* Start learning section */
+.sl-container {
+    background-color: var(--lightest-grey);
+    padding: 1rem 2rem 4rem 2rem;
+}
+
+.sl-container > h1 {
+    text-align: center;
+    color: var(--dark-grey);
+    padding: 1.5rem 0;
+    font-weight: bolder;
+}
+
+.sl-grid-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.sl-grid-wrapper img {
+    width: 100%;
     height: 100%;
-    align-content: center;
 }
 
-.events .events-text h3 {
-    font-size: large;
+.sl-grid-wrapper > * {
+    display: flex;
+    flex-direction: column;
 }
 
-.events .events-text p {
-    display: block;
-    font-size: small;
-    font-weight: lighter;
-    padding-top: 0.5rem;
+.sl-info {
+    background-color: white;
+    padding: 1rem;
+    font-size: 1rem;
+    height: 8rem;
 }
 
-.events .events-text a {
-    font-size: small;
-    color: var(--secondary-link-color);
+.sl-info > * {
+    padding: 0.4rem 0;
 }
 
-.events .events-block:last-child {
-    background-color: #d8d8d8;
+.sl-info > p {
+    font-size: 0.8rem;
+    color: var(--light-grey);
 }
 
+.sl-info > p:last-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sl-mobile {
+    display: none;
+}
+
+/* Thesis exhibit section */
+.thesis-container > h1 {
+    color: var(--dark-grey);
+    text-align: center;
+    padding: 2rem;
+    font-weight: bolder;
+}
+
+.thesis-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+}
+
+.urban-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.5rem;
+}
+
+.urban-video > video {
+    width: 100%;
+}
+
+.urban-info {
+    padding: 0.5rem 0 2rem 0;
+}
+
+.urban-info > h4 {
+    font-size: 1.25rem;
+}
+
+.urban-info > * {
+    padding: 0.3rem 0;
+}
+
+.urban-info > p {
+    font-size: 0.875rem;
+    color: var(--dark-grey);
+}
+
+.other-thesis-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.other-thesis-container img {
+    width: 10rem;
+}
+
+.other-thesis-container p {
+    font-size: 0.875rem;
+    color: var(--dark-grey);
+}
+
+.fisma, .now-and-then {
+    display: flex;
+    padding: 1.5rem;
+}
+
+.fisma {
+    background-color: var(--lightest-grey);
+}
+
+.fisma-info, .nt-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fisma-info > *, .nt-info > * {
+    padding: 0.25rem;
+    margin: 0.5rem 1rem;
+}
+
+/* Footer */
 footer {
-    grid-column: full-start/full-end;
     display: flex;
     justify-content: space-between;
-    padding: 1rem 1.5rem 2rem;
-    border: 1px solid #e7e7e7;
-    font-size: x-small;
-    color: #888888;
+    border-top: 1px solid var(--light-grey);
+    margin-bottom: 0.5rem;
 }
 
-/* TODO setting the hover effect for terms and privacy */
+footer > * {
+    font-size: 0.875rem;
+    color: var(--dark-grey);
+    margin-top: 0;
+    padding-top: 0.5rem;
+}
 
 footer ul {
     display: flex;
     list-style: none;
 }
 
-footer ul li {
-    margin-right: 0.5rem;
+footer a {
+    text-decoration: none;
+    color: var(--dark-grey);
 }
 
-/* Hide nav-mobile */
-#nav-mobile {
-    display: none;
+footer li {
+    padding: 0 1rem;
 }
 
-/* Hide events mobile */
-.events>.events-block>.events-img-mobile {
-    display: none;
-}
 
-/** ********************** **/
-/** End of Desktop Section **/
-
-
-/** Start of Mobile Section **/
-/** *********************** **/
-
-/* if the width of screen is 640px and below (aka 40rem x 16px) */
-@media screen and (max-width: 40rem) {
-
-    /* Hide the desktop navigation */
-    nav,
-    .practice,
-    .events>.events-block>.events-img-desktop {
+/* Mobile responsiveness */
+@media only screen and (max-width: 580px) {
+    /* Navigation bar section */
+    nav > .logo, nav > ul {
         display: none;
     }
 
-    .events>.events-block>.events-img-mobile {
-        display: block;
-    }
-
-    /* Mobile navigation */
-    #nav-mobile {
+    .mobile-nav {
         display: flex;
-        grid-column: full-start/full-end;
-        height: 4rem;
-        justify-content: space-around;
+        justify-content: space-between;
         align-items: center;
+        width: 100%;
+        padding: 0.5rem 1rem;
+        box-sizing: border-box;
     }
 
-    /* Header area (hero area section) */
-
-    header {
-        display: grid;
-        grid-column: full-start/full-end;
+    .mobile-nav img {
+        width: 1.5rem;
+        height: 1.5rem;
     }
 
-    .imgcontainer {
-        padding: 0;
-    }
-
-    header>div {
-        display: block;
-        width: auto;
-        height: auto;
-        padding: 2rem 1rem;
-    }
-
-    header>div>h1 {
-        padding-bottom: 2rem;
-    }
-
-    header>div>h2 {
-        padding-bottom: 1.5rem;
-    }
-
-    .events {
-        display: grid;
-        grid-column: full-start/full-end;
-    }
-
-    .events>.events-block {
-        display: flex;
+    /* Hero section */
+    .hero-container {
         flex-direction: column;
-        border: none;
+        padding: 0 0 2rem 0;
     }
 
-    .events>.events-block:nth-child(2),
-    .events>.events-block:last-child {
-        padding-top: 3rem;
-    }
-
-    .events>.events-block:last-child {
-        background-color: var(--white);
-    }
-
-    .events>.events-block>.events-text {
-        display: flex;
-        flex-direction: column;
+    .hero-container img {
         width: 100%;
     }
 
-    .events>.events-block>.events-text>h3 {
-        padding-top: 1.5rem;
+    .hero-right button {
+        background-color: var(--light-grey);
+        border: none;
+        font-size: 1rem;
     }
 
+    /* News section */
+    .news-left {
+        display: none;
+    }
+
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+
+    .news-right > * {
+        display: flex;
+        flex-direction: column;
+        font-size: 1.1rem;
+    }
+
+    .orientation-left-desktop, .campus-left-desktop, .guest-left-desktop {
+        display: none;
+    }
+
+    .news-right img {
+        width: 100%;
+    }
+
+    .orientation-left-mobile, .campus-left-mobile, .guest-left-mobile {
+        display: inline;
+    }
+
+    .guest {
+        background-color: white;
+    }
+
+    /* Start learning section */
+    .sl-container {
+        background-color: white;
+    }
+
+    .sl-grid-wrapper {
+        display: none;
+    }
+
+    .sl-mobile {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sl-mobile > * {
+        background-color: var(--lightest-grey);
+        color: var(--dark-grey);
+        height: 3.5rem;
+        margin: 0.25rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+    }
+
+    .sl-mobile h1 {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    /* Thesis exhibit section */
+    .urban-info, .other-thesis-container {
+        display: none;
+    }
+
+    .thesis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer section */
     footer {
-        font-size: small;
-        padding-top: 1.5rem;
+        padding: 2rem 0 0.5rem;
     }
 
     footer ul {
@@ -351,10 +458,6 @@ footer ul li {
     }
 
     footer p {
-        padding: 1rem 0;
+        font-size: 1rem;
     }
-
 }
-
-/* *********************** */
-/** End of Mobile Section **/
